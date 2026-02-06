@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { AppState, Subject, UserPreferences, TimetableBlock, SessionLog, StreakData } from './types';
+import type { AppState, Subject, UserPreferences, TimetableBlock, SessionLog, StreakData, Topic } from './types';
 import { loadState, saveState } from './lib/storage';
 
 const defaultPreferences: UserPreferences = {
@@ -43,8 +43,10 @@ export const useStore = create<AppState & {
   setSubjects: (s: Subject[]) => void;
   setPreferences: (p: Partial<UserPreferences>) => void;
   setTimetable: (t: TimetableBlock[]) => void;
+  updateBlock: (blockId: string, patch: Partial<TimetableBlock>) => void;
   addSessionLog: (log: SessionLog) => void;
   setStreak: (s: Partial<StreakData>) => void;
+  updateTopic: (subjectId: string, topicId: string, patch: Partial<Topic>) => void;
   reset: () => void;
   touch: () => void;
 }>((set) => {
@@ -81,6 +83,29 @@ export const useStore = create<AppState & {
       return next;
     }),
     setTimetable: (timetable) => persist({ timetable }),
+    updateBlock: (blockId, patch) => set((s) => {
+      const timetable = s.timetable.map((b) =>
+        b.id === blockId ? { ...b, ...patch } : b
+      );
+      const next = { ...s, timetable, updatedAt: new Date().toISOString() };
+      saveState(JSON.stringify(next));
+      return next;
+    }),
+    updateTopic: (subjectId, topicId, patch) => set((s) => {
+      const subjects = s.subjects.map((sub) =>
+        sub.id === subjectId
+          ? {
+              ...sub,
+              topics: sub.topics.map((t) =>
+                t.id === topicId ? { ...t, ...patch } : t
+              ),
+            }
+          : sub
+      );
+      const next = { ...s, subjects, updatedAt: new Date().toISOString() };
+      saveState(JSON.stringify(next));
+      return next;
+    }),
     addSessionLog: (log) => set((s) => {
       const sessionLogs = [...s.sessionLogs, log];
       saveState(JSON.stringify({ ...s, sessionLogs, updatedAt: new Date().toISOString() }));

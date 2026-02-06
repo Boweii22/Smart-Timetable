@@ -1,5 +1,6 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useStore } from '../../store';
+import ExamCountdown from '../ExamCountdown';
 
 const NAV = [
   { to: '/', label: 'Timetable' },
@@ -19,6 +20,7 @@ export default function Layout() {
           <span className="logo-icon">◈</span>
           <span className="logo-text">Smart Timetable</span>
         </Link>
+        <ExamCountdown />
         <nav className="app-nav" aria-label="Main">
           {NAV.map(({ to, label }) => (
             <Link
@@ -38,7 +40,7 @@ export default function Layout() {
       <style>{`
         .app-layout { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg-base); }
         .app-header {
-          display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.5rem;
+          display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.75rem 1.5rem;
           background: var(--bg-card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10;
         }
         .logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 1.1rem; }

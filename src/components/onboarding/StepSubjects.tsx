@@ -229,6 +229,11 @@ export default function StepSubjects({
             </div>
             <div className="topics-section">
               <span className="topics-label">Topics</span>
+              <div className="topic-row topic-row-header">
+                <span className="topic-input-label">Topic name</span>
+                <span className="topic-diff-label">Difficulty</span>
+                <span className="topic-conf-label">Confidence</span>
+              </div>
               {subject.topics.map((topic) => (
                 <div key={topic.id} className="topic-row">
                   <input
@@ -248,10 +253,11 @@ export default function StepSubjects({
                       })
                     }
                     className="topic-diff"
+                    title="Difficulty"
                   >
                     {([1, 2, 3, 4, 5] as DifficultyLevel[]).map((k) => (
-                    <option key={k} value={k}>{k}</option>
-                  ))}
+                      <option key={k} value={k}>{difficultyLabels[k]}</option>
+                    ))}
                   </select>
                   <select
                     value={topic.confidence}
@@ -261,10 +267,11 @@ export default function StepSubjects({
                       })
                     }
                     className="topic-conf"
+                    title="Confidence"
                   >
                     {([1, 2, 3, 4, 5] as ConfidenceLevel[]).map((k) => (
-                    <option key={k} value={k}>{k}</option>
-                  ))}
+                      <option key={k} value={k}>{confidenceLabels[k]}</option>
+                    ))}
                   </select>
                   {subject.topics.length > 1 && (
                     <button
@@ -326,8 +333,12 @@ export default function StepSubjects({
         .topics-section { display: flex; flex-direction: column; gap: 0.5rem; }
         .topics-label { font-size: 0.85rem; font-weight: 500; color: var(--ink-muted); }
         .topic-row { display: flex; align-items: center; gap: 0.5rem; }
+        .topic-row-header { font-size: 0.75rem; color: var(--ink-subtle); margin-bottom: 0.25rem; }
+        .topic-row-header .topic-input-label { flex: 1; }
+        .topic-row-header .topic-diff-label { min-width: 6rem; }
+        .topic-row-header .topic-conf-label { min-width: 6rem; }
         .topic-input { flex: 1; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.9rem; }
-        .topic-diff, .topic-conf { width: 42px; padding: 0.4rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; }
+        .topic-diff, .topic-conf { min-width: 6rem; padding: 0.4rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.8rem; }
         .btn-ghost { background: none; border: none; color: var(--ink-muted); font-size: 0.9rem; padding: 0.25rem 0.5rem; }
         .btn-ghost:hover { color: var(--ink); }
         .btn-icon { font-size: 1.25rem; line-height: 1; }

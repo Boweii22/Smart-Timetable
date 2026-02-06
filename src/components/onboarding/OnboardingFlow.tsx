@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '../../store';
 import type { OnboardingData } from '../../types';
 import { generateTimetable, getWeekStart } from '../../lib/timetableGenerator';
+import { getSampleSubjects, getSamplePreferences } from '../../lib/sampleData';
 import StepWelcome from './StepWelcome';
 import StepSubjects from './StepSubjects';
 import StepPreferences from './StepPreferences';
@@ -48,6 +49,14 @@ export default function OnboardingFlow() {
     if (stepIndex > 0) setStepIndex(stepIndex - 1);
   };
 
+  const fillWithSampleData = () => {
+    const subjects = getSampleSubjects();
+    const preferences = getSamplePreferences();
+    setSubjects(subjects);
+    setPreferences(preferences);
+    setStepIndex(1);
+  };
+
   return (
     <div className="onboarding">
       <div className="onboarding-progress">
@@ -72,7 +81,12 @@ export default function OnboardingFlow() {
           transition={{ duration: 0.25 }}
           className="onboarding-content"
         >
-          {stepId === 'welcome' && <StepWelcome onNext={() => goNext()} />}
+          {stepId === 'welcome' && (
+            <StepWelcome
+              onNext={() => goNext()}
+              onFillSample={fillWithSampleData}
+            />
+          )}
           {stepId === 'subjects' && (
             <StepSubjects
               onNext={(subjects) => goNext({ subjects })}

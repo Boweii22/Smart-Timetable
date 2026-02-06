@@ -9,9 +9,11 @@ function minsToTime(m: number): string {
 
 export default function TimetableBlockCard({
   block,
+  onMarkSkipped,
 }: {
   block: TimetableBlock;
   onUpdate?: (block: TimetableBlock) => void;
+  onMarkSkipped?: (block: TimetableBlock) => void;
 }) {
   const style = useMemo(() => {
     const dayColHeight = 840;
@@ -52,6 +54,16 @@ export default function TimetableBlockCard({
       <span className="block-meta">
         {minsToTime(block.startMinutes)} – {minsToTime(block.endMinutes)} · {block.sessionType}
       </span>
+      {onMarkSkipped && (
+        <button
+          type="button"
+          className="block-skip-btn"
+          onClick={(e) => { e.stopPropagation(); onMarkSkipped(block); }}
+          aria-label="Mark as skipped"
+        >
+          Skip
+        </button>
+      )}
     </div>
   );
 }
